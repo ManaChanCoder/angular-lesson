@@ -5,8 +5,15 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'angular-lessons';
+  title = 'Welcom Angular';
+
+  aboutLesson() {
+    this.title = 'This is my first Angular Lesson!';
+  }
+  greeting() {
+    this.title = 'Hello, Angular!';
+  }
 }
