@@ -1,19 +1,19 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'Welcom Angular';
+  title: string = 'Welcom Angular';
+  isVisible: boolean = true;
+  fruits: string[] = ['Apple', 'Banana', 'Mango'];
 
-  aboutLesson() {
-    this.title = 'This is my first Angular Lesson!';
-  }
-  greeting() {
-    this.title = 'Hello, Angular!';
+  hideTitle() {
+    this.isVisible = !this.isVisible;
   }
 }

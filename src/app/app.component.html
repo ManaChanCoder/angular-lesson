@@ -1,3 +1,8 @@
-<h2>{{ title }}</h2>
-<button (click)="aboutLesson()">Click me!</button>
-<button (click)="greeting()">Greet</button>
+<div class="container">
+  <h2 *ngIf="isVisible">{{ title }}</h2>
+  <button (click)="hideTitle()">Toggle</button>
+
+  <ul class="list">
+    <li *ngFor="let fruit of fruits">{{ fruit }}</li>
+  </ul>
+</div>
