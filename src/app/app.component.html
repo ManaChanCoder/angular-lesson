@@ -1,8 +1,15 @@
 <div class="container">
-  <h2 *ngIf="isVisible">{{ title }}</h2>
-  <button (click)="hideTitle()">Toggle</button>
+  <div class="form-container">
+    <input
+      type="text"
+      [(ngModel)]="newBook"
+      (keydown.enter)="addBook()"
+      placeholder="Add Book."
+    />
+    <button (click)="addBook()" class="add-btn">Add Book</button>
+  </div>
 
   <ul class="list">
-    <li *ngFor="let fruit of fruits">{{ fruit }}</li>
+    <li *ngFor="let book of books">{{ book }}</li>
   </ul>
 </div>

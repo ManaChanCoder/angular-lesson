@@ -1,19 +1,22 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title: string = 'Welcom Angular';
-  isVisible: boolean = true;
-  fruits: string[] = ['Apple', 'Banana', 'Mango'];
+  books: string[] = ['Book 1', 'Book 2', 'Book 3'];
+  newBook: string = '';
 
-  hideTitle() {
-    this.isVisible = !this.isVisible;
+  addBook() {
+    if (this.newBook.trim()) {
+      this.books.push(this.newBook.trim());
+      this.newBook = '';
+    }
   }
 }
