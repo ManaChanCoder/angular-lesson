@@ -19,4 +19,8 @@ export class AppComponent {
       this.newBook = '';
     }
   }
+
+  deleteBook(index: number) {
+    this.books.splice(index, 1);
+  }
 }

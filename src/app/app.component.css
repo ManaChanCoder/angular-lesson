@@ -24,10 +24,19 @@
   gap: 10px;
 }
 .form-container input,
-.add-btn {
+.add-btn,
+.delete-btn {
   font-size: 1.1rem;
   padding: 4px 10px;
 }
-.add-btn {
+.add-btn,
+.delete-btn {
   cursor: pointer;
+}
+.delete-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-left: 20px;
 }
