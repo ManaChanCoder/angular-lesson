@@ -1,16 +1,9 @@
 <div class="container">
-  <div class="form-container">
-    <input
-      type="text"
-      [(ngModel)]="newBook"
-      (keydown.enter)="addBook(newBook)"
-      placeholder="Add Book."
-    />
-    <button (click)="addBook(newBook)" class="add-btn">Add Book</button>
-  </div>
+  <h1 class="title">{{ title }}</h1>
 
-  <app-book-list
-    [books]="books"
-    (removeBook)="deleteBook($event)"
-  ></app-book-list>
+  <app-login-page
+    (onLogin)="login($event.username, $event.password)"
+  ></app-login-page>
+
+  <app-welcome-user-page [greetUser]="greetUser"></app-welcome-user-page>
 </div>

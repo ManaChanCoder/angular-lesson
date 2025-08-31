@@ -2,28 +2,36 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { BookListComponent } from './book-list/book-list.component';
+import { LoginPageComponent } from './login-page/login-page.component';
+import { WelcomeUserPageComponent } from './welcome-user-page/welcome-user-page.component';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, FormsModule, BookListComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    LoginPageComponent,
+    WelcomeUserPageComponent,
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  books = ['Book1', 'Book2', 'Book3'];
-  title = 'Book Management';
+  title: string = 'Login - Greet';
 
-  newBook: string = '';
+  username: string = 'ManachanCoder';
+  password: string = 'manachan123';
+  greetUser: string = '';
 
-  addBook(newBook: string) {
-    if (newBook.trim()) {
-      this.books.push(newBook.trim());
-      this.newBook = '';
+  login(user: string, pass: string) {
+    if (user !== this.username || pass !== this.password) {
+      alert('Invalid Credentials!');
+      return;
+    } else if (user === this.username && pass === this.password) {
+      this.greetUser = user;
+    } else {
+      alert('Something went wrong!');
+      return;
     }
-  }
-
-  deleteBook(index: number) {
-    this.books.splice(index, 1);
   }
 }

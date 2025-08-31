@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BookListComponent } from './book-list.component';
+import { WelcomeUserPageComponent } from './welcome-user-page.component';
 
-describe('BookListComponent', () => {
-  let component: BookListComponent;
-  let fixture: ComponentFixture<BookListComponent>;
+describe('WelcomeUserPageComponent', () => {
+  let component: WelcomeUserPageComponent;
+  let fixture: ComponentFixture<WelcomeUserPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BookListComponent]
+      imports: [WelcomeUserPageComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(BookListComponent);
+    fixture = TestBed.createComponent(WelcomeUserPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
