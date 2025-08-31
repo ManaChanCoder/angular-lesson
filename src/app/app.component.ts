@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 type TTask = {
@@ -10,29 +9,23 @@ type TTask = {
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
 export class AppComponent {
   title: string = 'Task Manager App';
-  tasks: TTask[] = [
-    { task: 'Task 1', isCompleted: false },
-    { task: 'Task 2', isCompleted: false },
-    { task: 'Task 3', isCompleted: false },
-  ];
-  newTask: string = '';
+  count: number = 0;
 
-  addTask(newTask: string) {
-    if (newTask.trim()) {
-      this.tasks.push({ task: newTask.trim(), isCompleted: false });
-      this.newTask = '';
+  incrementCount() {
+    this.count += 1;
+  }
+  decrementCount() {
+    if (this.count >= 1) {
+      this.count -= 1;
     }
   }
-  toggleCompletion(index: number) {
-    this.tasks[index].isCompleted = !this.tasks[index].isCompleted;
-  }
-  deleteTask(index: number) {
-    this.tasks.splice(index, 1);
+  resetCount() {
+    this.count = 0;
   }
 }
