@@ -3,16 +3,14 @@
     <input
       type="text"
       [(ngModel)]="newBook"
-      (keydown.enter)="addBook()"
+      (keydown.enter)="addBook(newBook)"
       placeholder="Add Book."
     />
-    <button (click)="addBook()" class="add-btn">Add Book</button>
+    <button (click)="addBook(newBook)" class="add-btn">Add Book</button>
   </div>
 
-  <ul class="list">
-    <li *ngFor="let book of books; let i = index">
-      {{ book }}
-      <button (click)="deleteBook(i)" class="delete-btn">Delete</button>
-    </li>
-  </ul>
+  <app-book-list
+    [books]="books"
+    (removeBook)="deleteBook($event)"
+  ></app-book-list>
 </div>

@@ -1,0 +1,23 @@
+.list {
+  list-style: none;
+  padding: 4px 10px;
+}
+.list > li {
+  border-bottom: 1px solid #ccc;
+}
+.list > li:last-child {
+  border-bottom: none;
+}
+.delete-btn {
+  font-size: 1.1rem;
+  padding: 4px 10px;
+}
+.delete-btn {
+  cursor: pointer;
+
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-left: 20px;
+}

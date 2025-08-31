@@ -1,0 +1,6 @@
+<ul class="list">
+  <li *ngFor="let book of books; let i = index">
+    {{ book }}
+    <button (click)="onDeleteBook(i)" class="delete-btn">Delete</button>
+  </li>
+</ul>

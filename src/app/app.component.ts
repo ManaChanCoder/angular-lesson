@@ -2,20 +2,23 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { BookListComponent } from './book-list/book-list.component';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BookListComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  books: string[] = ['Book 1', 'Book 2', 'Book 3'];
+  books = ['Book1', 'Book2', 'Book3'];
+  title = 'Book Management';
+
   newBook: string = '';
 
-  addBook() {
-    if (this.newBook.trim()) {
-      this.books.push(this.newBook.trim());
+  addBook(newBook: string) {
+    if (newBook.trim()) {
+      this.books.push(newBook.trim());
       this.newBook = '';
     }
   }
